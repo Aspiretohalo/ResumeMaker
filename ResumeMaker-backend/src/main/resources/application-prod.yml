@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: resumemaker
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  session:
+    # store-type: redis
+    timeout: 2592000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://xxx:3306/resume_maker?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    username: ${DB_USERNAME:xxx}
+    password: ${DB_PASSWORD:xxx}
+    hikari:
+      max-lifetime: 30000
+  data:
+    redis:
+      host: ${REDIS_HOST:xxx}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:xxx}
+      timeout: 5s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  address: 0.0.0.0
+  port: 8102
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        max-age: 2592000
+
+jwt:
+  secret: ${JWT_SECRET:xxx}
+  expiration: 86400000
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+cos:
+  client:
+    accessKey: ${COS_ACCESS_KEY:xxx}
+    secretKey: ${COS_SECRET_KEY:xxx}
+    region: ${COS_REGION:xxx}
+    bucket: ${COS_BUCKET:xxx}
+
+langchain4j:
+  open-ai:
+    streaming-chat-model:
+      base-url: ${AI_BASE_URL:xxx}
+      api-key: ${AI_API_KEY:xxx}
+      model-name: ${AI_CHAT_MODEL:xxx}
+    chat-model:
+      base-url: ${AI_BASE_URL:xxx}
+      api-key: ${AI_API_KEY:xxx}
+      model-name: ${AI_CHAT_MODEL:xxx}
+    embedding-model:
+      base-url: ${AI_EMBEDDING_BASE_URL:xxx}
+      api-key: ${AI_EMBEDDING_API_KEY:xxx}
+      model-name: ${AI_EMBEDDING_MODEL:xxx}
+
+ai:
+  parse:
+    enabled: true
+    temperature: 0.3
+    max-tokens: 4000
+
+file:
+  upload-dir: ./uploads
